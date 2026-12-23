@@ -56,3 +56,26 @@ print(df[["avg_salary", "min_salary", "max_salary"]].head(10))
 df.to_csv("data/cleaned_data.csv", index=False)
 
 print("\nCLEANED DATASET SAVED SUCCESSFULLY!")
+# DAY 3 - EXPLORATORY DATA ANALYSIS
+
+# Load cleaned dataset
+df = pd.read_csv("data/cleaned_data.csv")
+
+print("\nEDA DATASET LOADED SUCCESSFULLY!")
+
+print("\nDATASET OVERVIEW:")
+print(df.head())
+
+print("\nDATASET SHAPE:")
+print(df.shape)
+
+print("\nDATASET SUMMARY:")
+print(df.describe())
+# TOP 10 COMPANIES ANALYSIS
+
+top_companies = df["company_name"].value_counts().head(10)
+
+print("\nTOP 10 COMPANIES:")
+print(top_companies)
+print("\nCOMPANY RECORD COUNT DISTRIBUTION:")
+print(df["company_name"].value_counts().value_counts().sort_index())
